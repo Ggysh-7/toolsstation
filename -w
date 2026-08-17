@@ -1,0 +1,40 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <script type="module">import { injectIntoGlobalHook } from "/@react-refresh";
+injectIntoGlobalHook(window);
+window.$RefreshReg$ = () => {};
+window.$RefreshSig$ = () => (type) => type;</script>
+
+    <script type="module" src="/@vite/client"></script>
+
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>工具站 - 本地效率工具箱</title>
+  <script>
+  (function() {
+    var lib = window.PDFLib;
+    if (!lib) return;
+    var keys = Object.keys(lib);
+    var hasEncrypt = keys.some(function(k) { return k.toLowerCase().indexOf("encrypt") >= 0; })
+      || (lib.PDFDocument && typeof lib.PDFDocument.prototype.encrypt === "function");
+    if (keys.length > 200 && !hasEncrypt) {
+      console.log("[ToolsStation] Stale pdf-lib detected (" + keys.length + " keys), reloading...");
+      var s = document.createElement("script");
+      s.src = "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js?v=2";
+      s.onload = function() { window.__pdfLibReloaded = true; console.log("[ToolsStation] pdf-lib reloaded"); };
+      document.head.appendChild(s);
+    } else {
+      console.log("[ToolsStation] pdf-lib OK, keys:", keys.length, "hasEncrypt:", hasEncrypt);
+    }
+  })();
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.js"></script>
+  <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

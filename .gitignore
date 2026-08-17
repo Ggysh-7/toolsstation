@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+.env
+.env.local
+src-tauri/target/
+.python-version
+pyproject.toml
+.pytest_cache/
+__pycache__/
+*.pyc
+.pytest_cache/
